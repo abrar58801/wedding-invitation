@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+  --pink-50:#FFF8FC;
+  --pink-100:#FFEFF7;
+  --pink-200:#FFD9EA;
+  --pink-300:#FFC2DD;
+  --pink-400:#FF96BF;
+  --pink-500:#F85E9F;
+
+  --rose:#CC3F77;
+
+  --gold:#EBC76A;
+
+  --text:#512642;
+
+  --bg:#FFF8FB;
+
+  --glass:rgba(255,255,255,.58);
+
+  --shadow:0 20px 60px rgba(248,94,159,.18);
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+} */
+
+html{
+  scroll-behavior:smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body{
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  overflow-x:hidden;
+
+  font-family:var(--font-body);
+
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1,h2,h3,h4{
+
+  font-family:var(--font-heading);
+
+}
+
+.script{
+
+  font-family:var(--font-script);
+
+}
+
+::selection{
+
+  background:var(--pink-500);
+
+  color:white;
+
+}
+
+::-webkit-scrollbar{
+  width:0;
 }
