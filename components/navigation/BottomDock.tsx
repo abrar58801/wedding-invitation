@@ -8,6 +8,7 @@ import {
   CalendarDays,
   MapPin,
   Mail,
+  Music,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -23,9 +24,9 @@ const menus = [
     label: "Story",
   },
   {
-    id: "gallery",
+    id: "couple",
     icon: ImageIcon,
-    label: "Gallery",
+    label: "Couple",
   },
   {
     id: "events",
@@ -38,9 +39,9 @@ const menus = [
     label: "Venue",
   },
   {
-    id: "rsvp",
-    icon: Mail,
-    label: "RSVP",
+    id: "music",
+    icon: Music,
+    label: "Music",
   },
 ];
 

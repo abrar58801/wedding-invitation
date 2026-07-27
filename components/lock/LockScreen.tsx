@@ -41,7 +41,7 @@ export default function LockScreen({
                     }}
                     className="mb-6 text-base font-medium text-white drop-shadow-lg"
                 >
-                    Swipe Up to Enter
+                    Click on Lock Button to Enter
                 </motion.p>
 
                 {/* Premium Lock Button */}

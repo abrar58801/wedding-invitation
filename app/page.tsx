@@ -15,6 +15,7 @@ import RSVPSection from "@/components/rsvp/RSVPSection";
 import ThankYouSection from "@/components/thankyou/ThankYouSection";
 import QuoteSection from "@/components/quote/QuoteSection";
 import MusicSection from "@/components/music/MusicSection";
+import { MusicProvider } from "@/components/music/MusicContext";
 
 export default function Home() {
   const [screen, setScreen] = useState<
@@ -47,9 +48,10 @@ export default function Home() {
           shadow-2xl
         "
       >
+        <MusicProvider>
         <HeroScreen />
-        {/* <QuoteSection />
-        <StorySection /> */}
+        {/* <QuoteSection /> */}
+        <StorySection />
         <CoupleSection />
         {/* <GallerySection /> */}
         <EventsSection />
@@ -57,6 +59,7 @@ export default function Home() {
         <MusicSection />
         {/* <RSVPSection /> */}
         <ThankYouSection />
+        </MusicProvider>
       </div>
     </main>
   );

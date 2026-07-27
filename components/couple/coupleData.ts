@@ -13,8 +13,8 @@ export const coupleData: Person[] = [
     role: "Bride",
     name: "Dolly",
     parents: [
-      "Mr. Father's Name",
-      "Mrs. Mother's Name",
+      "Mr. Faisal Ahmad",
+      "Mrs. Noor Saba Khatoon",
     ],
     description:
       "A beautiful soul with a heart full of kindness, laughter and dreams. She brings happiness wherever she goes.",
@@ -25,8 +25,8 @@ export const coupleData: Person[] = [
     role: "Groom",
     name: "Atif",
     parents: [
-      "Mr. Father's Name",
-      "Mrs. Mother's Name",
+      "Mr. Neyaz Ahmad",
+      "Mrs. Sarwari Khatoon",
     ],
     description:
       "A gentleman whose smile lights every room. Honest, caring and ready to begin a lifetime of love.",
