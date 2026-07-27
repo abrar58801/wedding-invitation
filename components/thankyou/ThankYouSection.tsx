@@ -151,46 +151,47 @@ export default function ThankYouSection() {
 
         {/* Social */}
 
-        <div className="mt-6 flex justify-center gap-5">
-          <motion.a
-            whileHover={{
-              y: -5,
-            }}
-            href="#"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-red-500 to-yellow-400 text-white shadow-lg"
-          >
-            <FaInstagram size={18} />
-          </motion.a>
+        <div className="relative z-50 mt-6 flex justify-center gap-5">
+  <motion.a
+    whileHover={{ y: -5, scale: 1.1 }}
+    href="https://www.instagram.com/coder_atif?igsh=MTdqOGM2MzE1a2Q5aA%3D%3D&utm_source=qr"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 via-red-500 to-yellow-400 text-white shadow-lg cursor-pointer"
+  >
+    <FaInstagram size={18} />
+  </motion.a>
 
-          <motion.a
-            whileHover={{
-              y: -5,
-            }}
-            href="#"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-lg"
-          >
-            <FaFacebookF size={18} />
-          </motion.a>
+  <motion.a
+    whileHover={{ y: -5, scale: 1.1 }}
+    href="https://www.facebook.com/share/1KSeedmFpu/?mibextid=wwXIfr"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-lg cursor-pointer"
+  >
+    <FaFacebookF size={18} />
+  </motion.a>
 
-          <motion.a
-            whileHover={{
-              y: -5,
-            }}
-            href="#"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg"
-          >
-            <FaWhatsapp size={18} />
-          </motion.a>
-        </div>
+  <motion.a
+    whileHover={{ y: -5, scale: 1.1 }}
+    href="https://wa.me/917488047445?text=Hi%20Congratulations%20on%20your%20wedding!%20💐"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg cursor-pointer"
+  >
+    <FaWhatsapp size={18} />
+  </motion.a>
+</div>
 
         {/* Footer */}
 
-        <p className="mt-10 text-sm text-[#8C7C82]">
+        <p className="mt-10 mb-10 text-sm text-[#8C7C82]">
           Made with{" "}
           <Heart
             size={14}
             className="inline fill-red-500 text-red-500"
           />
+          {" "}By Atif
         </p>
       </div>
     </section>

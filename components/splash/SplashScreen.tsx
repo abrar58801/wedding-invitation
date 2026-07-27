@@ -19,7 +19,7 @@ export default function SplashScreen({
     useEffect(() => {
   const timer = setTimeout(() => {
     onContinue();
-  }, 5000);
+  }, 50000000);
 
   return () => clearTimeout(timer);
 }, [onContinue]);
@@ -75,13 +75,13 @@ export default function SplashScreen({
         />
 
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <h2 className="script text-8xl leading-none text-[#C93D75]">
+            <h2 className="script text-8xl leading-none text-[#C93D75]" style={{ position: "relative", left: "-35px", top: "22px"}}>
               A
             </h2>
 
-            <span className="my-2 text-xl text-[#E9C46A]">❤</span>
+            <span className="my-0 text-xl text-[#E9C46A]" style={{ fontSize: "50px" }}>❤</span>
 
-            <h2 className="script text-8xl leading-none text-[#C93D75]">
+            <h2 className="script text-8xl leading-none text-[#C93D75]" style={{ position: "relative", left: "25px", top: "-10px"}}>
               D
             </h2>
           </div>
