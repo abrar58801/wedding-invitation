@@ -17,7 +17,7 @@ interface MusicContextType {
   currentTime: number;
   duration: number;
 
-  audioRef: React.RefObject<HTMLAudioElement>;
+  audioRef: React.RefObject<HTMLAudioElement | null>;
 
   play: () => void;
   pause: () => void;
