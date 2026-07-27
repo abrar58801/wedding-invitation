@@ -3,10 +3,10 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useRef,
   useState,
   ReactNode,
-  useEffect,
 } from "react";
 
 import { playlist } from "./musicData";
@@ -17,18 +17,17 @@ interface MusicContextType {
   currentTime: number;
   duration: number;
 
-  audioRef: React.RefObject<HTMLAudioElement>;
+  audioRef: React.RefObject<HTMLAudioElement | null>;
 
-  play: () => void;
+  play: () => Promise<void>;
   pause: () => void;
   toggle: () => void;
 
   next: () => void;
   previous: () => void;
+  changeSong: (index: number) => void;
 
   seek: (time: number) => void;
-
-  changeSong: (index: number) => void;
 }
 
 const MusicContext = createContext<MusicContextType | null>(null);
@@ -41,50 +40,20 @@ export function MusicProvider({
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const [currentSong, setCurrentSong] = useState(0);
-
   const [playing, setPlaying] = useState(false);
 
   const [currentTime, setCurrentTime] = useState(0);
-
   const [duration, setDuration] = useState(0);
 
-  useEffect(() => {
-    const audio = audioRef.current;
+  const play = async () => {
+    if (!audioRef.current) return;
 
-    if (!audio) return;
-
-    const updateTime = () =>
-      setCurrentTime(audio.currentTime);
-
-    const loaded = () =>
-      setDuration(audio.duration || 0);
-
-    const ended = () => {
-      next();
-    };
-
-    audio.addEventListener("timeupdate", updateTime);
-    audio.addEventListener("loadedmetadata", loaded);
-    audio.addEventListener("ended", ended);
-
-    return () => {
-      audio.removeEventListener(
-        "timeupdate",
-        updateTime
-      );
-
-      audio.removeEventListener(
-        "loadedmetadata",
-        loaded
-      );
-
-      audio.removeEventListener("ended", ended);
-    };
-  }, [currentSong]);
-
-  const play = () => {
-    audioRef.current?.play();
-    setPlaying(true);
+    try {
+      await audioRef.current.play();
+      setPlaying(true);
+    } catch (err) {
+      console.error("Unable to play audio", err);
+    }
   };
 
   const pause = () => {
@@ -97,62 +66,79 @@ export function MusicProvider({
   };
 
   const next = () => {
-    const nextIndex =
-      (currentSong + 1) % playlist.length;
-
-    setCurrentSong(nextIndex);
-
-    setCurrentTime(0);
-
-    setTimeout(() => {
-      audioRef.current?.load();
-
-      if (playing) {
-        audioRef.current?.play();
-      }
-    }, 100);
+    setCurrentSong((prev) => (prev + 1) % playlist.length);
   };
 
   const previous = () => {
-    const prev =
-      currentSong === 0
-        ? playlist.length - 1
-        : currentSong - 1;
+    setCurrentSong((prev) =>
+      prev === 0 ? playlist.length - 1 : prev - 1
+    );
+  };
 
-    setCurrentSong(prev);
-
-    setCurrentTime(0);
-
-    setTimeout(() => {
-      audioRef.current?.load();
-
-      if (playing) {
-        audioRef.current?.play();
-      }
-    }, 100);
+  const changeSong = (index: number) => {
+    setCurrentSong(index);
   };
 
   const seek = (time: number) => {
     if (!audioRef.current) return;
 
     audioRef.current.currentTime = time;
-
     setCurrentTime(time);
   };
 
-  const changeSong = (index: number) => {
-    setCurrentSong(index);
+  // Update audio source whenever song changes
+  useEffect(() => {
+    const audio = audioRef.current;
 
-    setCurrentTime(0);
+    if (!audio) return;
 
-    setTimeout(() => {
-      audioRef.current?.load();
+    audio.load();
 
-      if (playing) {
-        audioRef.current?.play();
-      }
-    }, 100);
-  };
+    if (playing) {
+      play();
+    }
+  }, [currentSong]);
+
+  // Audio Events
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    const handleLoaded = () => {
+      setDuration(audio.duration || 0);
+    };
+
+    const handleTime = () => {
+      setCurrentTime(audio.currentTime);
+    };
+
+    const handleEnded = () => {
+      next();
+    };
+
+    const handlePlay = () => {
+      setPlaying(true);
+    };
+
+    const handlePause = () => {
+      setPlaying(false);
+    };
+
+    audio.addEventListener("loadedmetadata", handleLoaded);
+    audio.addEventListener("timeupdate", handleTime);
+    audio.addEventListener("ended", handleEnded);
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
+
+    return () => {
+      audio.removeEventListener("loadedmetadata", handleLoaded);
+      audio.removeEventListener("timeupdate", handleTime);
+      audio.removeEventListener("ended", handleEnded);
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+    };
+  }, []);
 
   return (
     <MusicContext.Provider
@@ -161,25 +147,26 @@ export function MusicProvider({
         playing,
         currentTime,
         duration,
-
         audioRef,
-
         play,
         pause,
         toggle,
-
         next,
         previous,
-
-        seek,
-
         changeSong,
+        seek,
       }}
     >
       <audio
         ref={audioRef}
-        src={playlist[currentSong].audio}
-      />
+        preload="metadata"
+      >
+        <source
+          src={playlist[currentSong].audio}
+          type="audio/mpeg"
+        />
+        Your browser does not support audio.
+      </audio>
 
       {children}
     </MusicContext.Provider>
@@ -190,9 +177,7 @@ export function useMusic() {
   const context = useContext(MusicContext);
 
   if (!context) {
-    throw new Error(
-      "useMusic must be used inside MusicProvider"
-    );
+    throw new Error("useMusic must be used inside MusicProvider");
   }
 
   return context;
