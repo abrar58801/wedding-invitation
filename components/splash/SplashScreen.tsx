@@ -16,10 +16,10 @@ export default function SplashScreen({
   onContinue,
 }: SplashScreenProps) {
 
-    useEffect(() => {
-  const timer = setTimeout(() => {
-    onContinue();
-  }, 50000000);
+useEffect(() => {
+    const timer = setTimeout(() => {
+      onContinue();
+    }, 3000);
 
   return () => clearTimeout(timer);
 }, [onContinue]);
