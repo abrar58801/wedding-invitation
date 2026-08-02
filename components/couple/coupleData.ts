@@ -18,7 +18,7 @@ export const coupleData: Person[] = [
     ],
     description:
       "A beautiful soul with a heart full of kindness, laughter and dreams. She brings happiness wherever she goes.",
-    image: "/couple/bride3.png",
+    image: "/couple/bride.png",
   },
   {
     id: 2,
@@ -30,6 +30,6 @@ export const coupleData: Person[] = [
     ],
     description:
       "A gentleman whose smile lights every room. Honest, caring and ready to begin a lifetime of love.",
-    image: "/couple/groom7.png",
+    image: "/couple/groom.png",
   },
 ];

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useMusic } from "@/components/music/MusicContext";
 
 interface LockScreenProps {
     onUnlock: () => void;
@@ -10,6 +11,11 @@ interface LockScreenProps {
 export default function LockScreen({
     onUnlock,
 }: LockScreenProps) {
+    const { play } = useMusic();
+    const handleUnlock = async () => {
+        await play();
+        onUnlock();
+    };
     return (
         <section className="relative h-screen w-full overflow-hidden bg-[#FCECEF]">
 
@@ -84,7 +90,7 @@ export default function LockScreen({
                     <motion.button
                         whileTap={{ scale: 0.92 }}
                         whileHover={{ scale: 1.05 }}
-                        onClick={onUnlock}
+                        onClick={handleUnlock}
                         className="
       relative
       flex

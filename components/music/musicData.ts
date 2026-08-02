@@ -18,6 +18,15 @@ export const playlist: Song[] = [
   // Mehndi
   // =========================
   {
+    id: 0,
+    event: "Mehndi",
+    title: "Bismillah bismillah tere naam se shuru",
+    artist: "Instrumental",
+    audio: "/music/bismillah.mp3",
+    cover: "/events/mehndi.jpg",
+    themeColor: "#84CC16",
+  },
+  {
     id: 1,
     event: "Mehndi",
     title: "Mehndi Hai Rachnewali",
