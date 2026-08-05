@@ -17,7 +17,7 @@ export default function LockScreen({
         onUnlock();
     };
     return (
-        <section className="relative h-screen w-full overflow-hidden bg-[#FCECEF]">
+        <section className="mx-auto max-w-[430px] bg-white shadow-2xl relative h-screen w-full overflow-hidden">
 
             {/* Background */}
             <Image

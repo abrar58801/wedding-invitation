@@ -25,7 +25,7 @@ useEffect(() => {
 }, [onContinue]);
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FFF8FB]">
+    <section className="mx-auto max-w-[430px] bg-white shadow-2xl relative flex min-h-screen items-center justify-center overflow-hidden">
 
       {/* Background */}
       <div className="absolute inset-0">
