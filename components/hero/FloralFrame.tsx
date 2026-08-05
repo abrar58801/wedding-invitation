@@ -63,13 +63,13 @@ export default function FloralFrame() {
         transition={{ duration: 1 }}
         className="absolute bottom-0 right-0 z-30"
       >
-        <Image
+        {/* <Image
           src="/flowers/bottom-right.png"
           alt=""
           width={180}
           height={180}
           className="pointer-events-none select-none"
-        />
+        /> */}
       </motion.div>
 
       {/* ================= Top Glow ================= */}

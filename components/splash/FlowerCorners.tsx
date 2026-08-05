@@ -36,13 +36,13 @@ export default function FlowerCorners() {
         }}
         className="absolute bottom-0 right-0 z-10 w-[130px] sm:w-[170px]"
       >
-        <Image
+        {/* <Image
           src="/flowers/bottom-right.png"
           alt="Bottom Flowers"
           width={180}
           height={180}
           className="h-auto w-full object-contain select-none pointer-events-none"
-        />
+        /> */}
       </motion.div>
 
       {/* Soft Glow Behind Top Flowers */}
