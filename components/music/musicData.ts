@@ -22,7 +22,7 @@ export const playlist: Song[] = [
     event: "Mehndi",
     title: "Bismillah bismillah tere naam se shuru",
     artist: "Instrumental",
-    audio: "/music/bismillah.mp3",
+    audio: "/music/bismillah3.mp3",
     cover: "/events/mehndi.jpg",
     themeColor: "#84CC16",
   },
